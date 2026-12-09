@@ -1381,6 +1381,30 @@ export default function App() {
               )}
             </div>
 
+
+
+            {/* VISUAL REFERENCE: FIVE DIFFERENT ROW / FRAME SCOPES */}
+            <figure className="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-3">
+              <div>
+                <div className="text-xs font-bold uppercase tracking-wider text-white">Visual reference: how far does CURRENT ROW reach?</div>
+                <p className="mt-1 text-xs leading-relaxed text-slate-400">The same x = 3 row can belong to very different scopes depending on ROWS, RANGE, ORDER BY, and the frame boundary.</p>
+              </div>
+              <div className="rounded-xl bg-white p-2">
+                <img
+                  src="./images/current-row-frame-reference.png"
+                  alt="Window-frame diagram for values 1, 1, 2, 2, 3, 3, 4, 4, 5, 5. Brackets compare the literal current row, its RANGE peer group, ROWS unbounded preceding, the default ordered RANGE frame, and the entire partition."
+                  className="mx-auto block h-auto w-full max-h-[360px] object-contain"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption className="space-y-2 text-xs leading-relaxed text-slate-300">
+                <p><strong className="text-emerald-300">1. Literal row:</strong> <code className="text-emerald-200">ROWS ... CURRENT ROW</code> ends at the one physical row being processed.</p>
+                <p><strong className="text-amber-300">2. Peer group:</strong> <code className="text-amber-200">RANGE ... CURRENT ROW</code> includes every row tied on the current <code className="text-amber-200">ORDER BY x</code> value.</p>
+                <p><strong className="text-sky-300">3–4. Running frames:</strong> <code className="text-sky-200">ROWS UNBOUNDED PRECEDING</code> ends at the physical row; the default ordered <code className="text-sky-200">RANGE</code> frame ends at the last peer.</p>
+                <p><strong className="text-rose-300">5. Whole partition:</strong> with <code className="text-rose-200">RANGE</code> and no <code className="text-rose-200">ORDER BY</code>, all rows are peers, so <code className="text-rose-200">CURRENT ROW</code> reaches the entire partition.</p>
+              </figcaption>
+            </figure>
+
             {/* THE 3 MEANINGS OF "CURRENT ROW" CALLOUT */}
             <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-5">
               <div className="flex items-center justify-between mb-2.5">
