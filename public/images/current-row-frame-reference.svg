@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+<title id="title">Five meanings of CURRENT ROW in SQL window frames</title>
+<desc id="desc">Ten ordered rows with x values 1, 1, 2, 2, 3, 3, 4, 4, 5, 5. Five brackets show the physical current row, both peers with value 3, ROWS UNBOUNDED PRECEDING, the default ordered RANGE frame, and the entire partition when ORDER BY is absent.</desc>
+<rect width="1200" height="700" rx="22" fill="#fff"/>
+<text x="46" y="52" font-family="Arial,sans-serif" font-size="28" font-weight="700" fill="#182235">How far does CURRENT ROW reach?</text>
+<text x="46" y="82" font-family="Arial,sans-serif" font-size="15" fill="#64748b">Same ordered data • current row = first row where x is 3</text>
+<rect x="30" y="105" width="1140" height="555" rx="18" fill="#f8fafc" stroke="#dbe3ee"/>
+<text x="82" y="142" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#475569">x</text>
+<g font-family="Arial,sans-serif" font-size="20" text-anchor="middle" fill="#172033">
+<text x="100" y="230">1</text><text x="100" y="266">1</text><text x="100" y="302">2</text><text x="100" y="338">2</text>
+<text x="100" y="374" font-weight="700">3</text><text x="100" y="410">3</text><text x="100" y="446">4</text><text x="100" y="482">4</text><text x="100" y="518">5</text><text x="100" y="554">5</text>
+</g>
+<rect x="63" y="346" width="74" height="36" rx="8" fill="#fef3c7"/>
+<rect x="63" y="382" width="74" height="36" rx="8" fill="#ffedd5"/>
+<text x="62" y="594" font-family="Arial,sans-serif" font-size="12" fill="#64748b">Highlighted rows share x = 3</text>
+<g font-family="Arial,sans-serif" fill="#1f2937" text-anchor="middle">
+<text x="272" y="146" font-size="17" font-weight="700">1. Literal row</text><text x="272" y="170" font-size="14" fill="#64748b">ROWS CURRENT ROW</text>
+<text x="450" y="146" font-size="17" font-weight="700">2. Peer group</text><text x="450" y="170" font-size="14" fill="#64748b">RANGE CURRENT ROW</text>
+<text x="628" y="146" font-size="17" font-weight="700">3. Running ROWS</text><text x="628" y="170" font-size="14" fill="#64748b">UNBOUNDED PRECEDING</text>
+<text x="806" y="146" font-size="17" font-weight="700">4. Default frame</text><text x="806" y="170" font-size="14" fill="#64748b">ORDER BY x (RANGE)</text>
+<text x="984" y="146" font-size="17" font-weight="700">5. Whole partition</text><text x="984" y="170" font-size="14" fill="#64748b">No ORDER BY</text>
+</g>
+<g fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M272 194 V350 M262 350 H282 M262 382 H282 M272 350 V382" stroke="#16846b"/>
+<path d="M450 194 V350 M440 350 H460 M440 418 H460 M450 350 V418" stroke="#d97706"/>
+<path d="M628 194 V206 M618 206 H638 M618 386 H638 M628 206 V386" stroke="#3975c8"/>
+<path d="M806 194 V206 M796 206 H816 M796 418 H816 M806 206 V418" stroke="#7c5ac7"/>
+<path d="M984 194 V206 M974 206 H994 M974 566 H994 M984 206 V566" stroke="#c75b55"/>
+</g>
+<g font-family="Arial,sans-serif" font-size="14" fill="#475569">
+<text x="272" y="445" text-anchor="middle">one physical row</text>
+<text x="450" y="470" text-anchor="middle">both x = 3 rows</text>
+<text x="628" y="414" text-anchor="middle">through current</text><text x="628" y="434" text-anchor="middle">physical row</text>
+<text x="806" y="446" text-anchor="middle">through last</text><text x="806" y="466" text-anchor="middle">x = 3 peer</text>
+<text x="984" y="594" text-anchor="middle">every row in</text><text x="984" y="614" text-anchor="middle">the partition</text>
+</g>
+<rect x="170" y="500" width="750" height="108" rx="14" fill="#eef2ff"/>
+<text x="194" y="536" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#293b65">Remember</text>
+<text x="194" y="560" font-family="Arial,sans-serif" font-size="14" fill="#334155">ROWS counts physical positions. RANGE includes all peers tied on the ORDER BY value.</text>
+<text x="194" y="584" font-family="Arial,sans-serif" font-size="14" fill="#334155">With no ORDER BY, every row is a peer, so RANGE CURRENT ROW can span the whole partition.</text>
+</svg>

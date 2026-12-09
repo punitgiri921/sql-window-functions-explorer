@@ -1391,7 +1391,7 @@ export default function App() {
               </div>
               <div className="rounded-xl bg-white p-2">
                 <img
-                  src="./images/current-row-frame-reference.png"
+                  src="./images/current-row-frame-reference.svg"
                   alt="Window-frame diagram for values 1, 1, 2, 2, 3, 3, 4, 4, 5, 5. Brackets compare the literal current row, its RANGE peer group, ROWS unbounded preceding, the default ordered RANGE frame, and the entire partition."
                   className="mx-auto block h-auto w-full max-h-[360px] object-contain"
                   loading="lazy"

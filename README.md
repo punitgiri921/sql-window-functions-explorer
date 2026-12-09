@@ -16,7 +16,7 @@ An interactive, animated visual laboratory designed to help you deeply understan
    - **Meaning #2 (Current Row + All Peers)**: In `RANGE` mode with `ORDER BY`, expands to include all tied rows that share the same sorting value.
    - **Meaning #3 (The Entire Partition!)**: In `RANGE` mode without `ORDER BY`, all rows are treated as peers—causing `CURRENT ROW` to expand across the entire partition!
 
-   ![Visual reference for literal current row, peer group, running frames, default ordered frame, and the whole partition](./public/images/current-row-frame-reference.png)
+   ![Visual reference for literal current row, peer group, running frames, default ordered frame, and the whole partition](./public/images/current-row-frame-reference.svg)
 2. **`ROWS` vs `RANGE` Visual Frame Bracket**:
    - Compare sliding physical frames (e.g. `ROWS BETWEEN 3 PRECEDING AND CURRENT ROW`) vs logical value-based peer ranges.
    - Step row-by-row or hit **Play** to watch the frame bracket slide across the dataset.
